@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>HARYO POEDJIONO KASIR PRO</title>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HP KASIR PRO">
+<meta name="description" content="HARYO POEDJIONO KASIR SUPER PRO - Aplikasi Kasir Profesional">
+<meta name="author" content="HARYO POEDJIONO - 089676410704 - KOTA PEKALONGAN">
+<!-- ═══════════════════════════════════════════
+     HARYO POEDJIONO KASIR SUPER PRO v3.0
+     DIBUAT OLEH : HARYO POEDJIONO
+     TLP/WA      : 089676410704
+     KOTA        : PEKALONGAN
+     ═══════════════════════════════════════════ -->
+<link rel="manifest" href="data:application/json,%7B%22short_name%22%3A%22HP%20KASIR%20PRO%22%2C%22name%22%3A%22HARYO%20POEDJIONO%20KASIR%20PRO%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%231d4ed8%22%2C%22background_color%22%3A%22%23f0f4ff%22%2C%22start_url%22%3A%22.%22%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* ══════════════════════════════════════
+   HARYO POEDJIONO KASIR SUPER PRO
+   BRIGHT PREMIUM BLUE UI
+   Gabungan semua versi - FINAL COMPLETE
+══════════════════════════════════════ */
+:root{
+  --blue:#1d4ed8; --blue-d:#1e40af; --blue-l:#3b82f6; --blue-xl:#dbeafe; --blue-2xl:#eff6ff;
+  --orange:#f97316; --orange-d:#ea580c;
+  --bg:#f0f4ff; --bg2:#ffffff; --bg3:#f8faff; --bg4:#e8eeff;
+  --border:rgba(29,78,216,.12); --border2:rgba(29,78,216,.22);
+  --text:#1e293b; --text2:#475569; --text3:#94a3b8;
+  --green:#16a34a; --green-l:#dcfce7; --green-d:#15803d;
+  --red:#dc2626; --red-l:#fee2e2;
+  --yellow:#d97706; --yellow-l:#fef3c7;
+  --purple:#7c3aed; --purple-l:#ede9fe;
+  --shadow:0 2px 12px rgba(29,78,216,.1);
+  --shadow-lg:0 6px 24px rgba(29,78,216,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ─── SPLASH SCREEN ─── */
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#2563eb 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .7s ease;}
+#splash.hide{opacity:0;pointer-events:none;}
+.spl-mono{width:92px;height:92px;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.4);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:900;color:#fff;margin-bottom:20px;box-shadow:0 10px 36px rgba(0,0,0,.3);animation:splPop .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes splPop{from{transform:scale(.4) rotate(-10deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}
+.spl-title{font-size:1.4rem;font-weight:900;color:#fff;letter-spacing:.04em;text-align:center;animation:fadeUp .6s .3s both;}
+.spl-sub{font-size:.88rem;font-weight:700;color:rgba(255,255,255,.75);margin-top:6px;letter-spacing:.18em;animation:fadeUp .6s .5s both;}
+.spl-city{font-size:.7rem;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:.22em;margin-top:5px;animation:fadeUp .6s .65s both;}
+.spl-bar{width:150px;height:4px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:32px;overflow:hidden;animation:fadeUp .6s .8s both;}
+.spl-bar-fill{height:100%;background:linear-gradient(90deg,rgba(255,255,255,.5),#fff);border-radius:4px;animation:loadBar 2.7s linear;}
+@keyframes loadBar{from{width:0;}to{width:100%;}}
+@keyframes fadeUp{from{transform:translateY(16px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.spl-credit{position:absolute;bottom:22px;font-size:.6rem;color:rgba(255,255,255,.3);text-align:center;letter-spacing:.1em;animation:fadeUp .6s 1s both;}
+
+/* ─── LICENSE SCREEN ─── */
+#licenseScreen{display:none;position:fixed;inset:0;background:linear-gradient(135deg,#1e3a8a,#2563eb);z-index:8888;align-items:center;justify-content:center;padding:20px;}
+#licenseScreen.show{display:flex;}
+.lic-box{background:#fff;border-radius:22px;padding:30px 24px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.lic-logo{font-size:2.8rem;margin-bottom:10px;}
+.lic-title{font-size:1rem;font-weight:900;color:var(--blue);margin-bottom:2px;letter-spacing:.02em;}
+.lic-sub{font-size:.7rem;color:var(--text2);margin-bottom:22px;line-height:1.5;}
+.lic-input{width:100%;border:1.5px solid var(--border2);border-radius:11px;padding:12px 14px;font-size:.87rem;font-family:inherit;outline:none;margin-bottom:9px;color:var(--text);transition:border-color .2s;background:var(--bg3);}
+.lic-input:focus{border-color:var(--blue);}
+.lic-kode{font-family:'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;}
+.lic-btn{width:100%;background:linear-gradient(135deg,var(--blue-d),var(--blue-l));color:#fff;border:none;border-radius:11px;padding:14px;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit;margin-top:5px;box-shadow:0 4px 14px rgba(29,78,216,.4);}
+.lic-contact{margin-top:16px;font-size:.68rem;color:var(--text3);line-height:1.8;}
+.lic-contact strong{color:var(--blue);}
+.lic-err{color:var(--red);font-size:.72rem;margin-top:8px;display:none;background:var(--red-l);padding:7px 12px;border-radius:8px;}
+
+/* ─── iOS HINT ─── */
+#iosHint{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:2px solid rgba(29,78,216,.2);padding:14px 16px;z-index:500;text-align:center;animation:slideUp .3s ease;box-shadow:0 -4px 20px rgba(29,78,216,.12);}
+#iosHint.show{display:block;}
+.ios-text{font-size:.75rem;color:var(--text2);line-height:1.8;}
+.ios-text strong{color:var(--blue);}
+.btn-ios-x{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--text3);font-size:.95rem;cursor:pointer;}
+
+/* ─── INSTALL BANNER ─── */
+#installBanner{display:none;position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,var(--blue-d),var(--blue));color:#fff;padding:12px 14px;flex-direction:row;align-items:center;gap:11px;z-index:500;box-shadow:0 -4px 20px rgba(29,78,216,.4);animation:slideUp .3s ease;}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+#installBanner.show{display:flex;}
+.install-text{flex:1;font-size:.78rem;font-weight:700;}
+.install-text span{font-size:.65rem;opacity:.8;display:block;font-weight:500;}
+.btn-install-now{background:#fff;color:var(--blue);border:none;border-radius:8px;padding:8px 16px;font-size:.75rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.btn-install-close{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;opacity:.75;}
+
+/* ─── HEADER ─── */
+header{background:linear-gradient(135deg,var(--blue-d),var(--blue));color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-lg);gap:8px;}
+.logo{display:flex;align-items:center;gap:9px;min-width:0;}
+.logo-icon{width:36px;height:36px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:900;color:#fff;flex-shrink:0;border:1.5px solid rgba(255,255,255,.35);letter-spacing:-.02em;}
+.logo-text{min-width:0;}
+.logo-name{font-size:.72rem;font-weight:900;color:#fff;white-space:nowrap;letter-spacing:.02em;}
+.logo-sub{font-size:.56rem;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.07em;}
+.nav-tabs{display:flex;gap:3px;background:rgba(255,255,255,.14);border-radius:9px;padding:3px;overflow-x:auto;flex-shrink:0;}
+.nav-tab{padding:5px 10px;border-radius:6px;font-size:.68rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.6);transition:all .2s;white-space:nowrap;font-family:inherit;}
+.nav-tab.active{background:#fff;color:var(--blue);}
+#clock{font-family:'JetBrains Mono',monospace;font-size:.64rem;color:rgba(255,255,255,.65);text-align:right;flex-shrink:0;}
+
+/* ─── PAGES ─── */
+.page{display:none;padding:14px;max-width:520px;margin:0 auto;padding-bottom:90px;}
+.page.active{display:block;}
+
+/* ─── INPUTS ─── */
+.search-box,.form-input{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:11px;padding:11px 14px;font-size:.87rem;color:var(--text);font-family:inherit;outline:none;transition:border-color .2s;box-shadow:var(--shadow);}
+.search-box:focus,.form-input:focus{border-color:var(--blue);}
+.search-box::placeholder,.form-input::placeholder{color:var(--text3);}
+.search-box{margin-bottom:10px;}
+
+/* ─── BARCODE ─── */
+.barcode-row{display:flex;gap:7px;margin-bottom:10px;}
+.barcode-input{flex:1;background:var(--bg2);border:1.5px solid rgba(29,78,216,.3);border-radius:11px;padding:10px 13px;font-size:.85rem;color:var(--text);font-family:'JetBrains Mono',monospace;outline:none;box-shadow:var(--shadow);transition:border-color .2s;}
+.barcode-input:focus{border-color:var(--blue);}
+.barcode-input::placeholder{color:var(--text3);font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-barcode{padding:10px 14px;background:var(--blue-xl);border:1.5px solid rgba(29,78,216,.2);border-radius:11px;color:var(--blue);cursor:pointer;font-size:1rem;box-shadow:var(--shadow);transition:all .15s;}
+.btn-barcode:hover{background:var(--blue);color:#fff;}
+
+/* ─── PRODUCTS ─── */
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px;max-height:295px;overflow-y:auto;}
+.product-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:13px;padding:12px;cursor:pointer;transition:all .2s;position:relative;user-select:none;box-shadow:var(--shadow);}
+.product-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.product-card:active{transform:scale(.96);}
+.product-emoji{font-size:1.55rem;margin-bottom:5px;}
+.product-name{font-size:.78rem;font-weight:700;margin-bottom:2px;line-height:1.2;color:var(--text);}
+.product-code{font-size:.62rem;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:2px;}
+.product-price{font-size:.83rem;font-weight:800;color:var(--blue);font-family:'JetBrains Mono',monospace;}
+.product-stock{font-size:.62rem;color:var(--text2);margin-top:3px;}
+.stok-habis{opacity:.38;pointer-events:none;}
+.stok-badge{position:absolute;top:7px;right:7px;background:var(--red);color:#fff;font-size:.55rem;padding:2px 7px;border-radius:20px;font-weight:700;}
+.stok-low{background:var(--yellow);}
+
+/* ─── CART ─── */
+.cart-section{background:var(--bg2);border:1.5px solid var(--border);border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:var(--shadow);}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
+.cart-title{font-size:.85rem;font-weight:700;color:var(--text);}
+.cart-clear{font-size:.68rem;color:var(--red);cursor:pointer;background:none;border:none;font-family:inherit;font-weight:700;}
+.cart-items{max-height:200px;overflow-y:auto;}
+.cart-item{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);}
+.cart-item:last-child{border-bottom:none;}
+.cart-item-name{flex:1;font-size:.78rem;font-weight:600;color:var(--text);}
+.cart-qty-control{display:flex;align-items:center;gap:5px;}
+.qty-btn{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--border2);background:var(--bg4);color:var(--blue);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .15s;font-weight:700;}
+.qty-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.qty-num{font-family:'JetBrains Mono',monospace;font-size:.78rem;min-width:20px;text-align:center;font-weight:700;color:var(--text);}
+.cart-item-total{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;min-width:72px;text-align:right;color:var(--blue);}
+.cart-empty{text-align:center;padding:20px;color:var(--text3);font-size:.78rem;}
+
+/* ─── DISKON ─── */
+.diskon-row{display:flex;gap:7px;align-items:center;margin-bottom:9px;}
+.diskon-toggle{display:flex;gap:4px;}
+.diskon-type-btn{padding:6px 12px;border-radius:8px;border:1.5px solid var(--border2);background:var(--bg4);color:var(--text2);font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;}
+.diskon-type-btn.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+.diskon-input{flex:1;background:var(--bg2);border:1.5px solid var(--border);border-radius:9px;padding:8px 12px;font-size:.85rem;color:var(--text);font-family:'JetBrains Mono',monospace;outline:none;box-shadow:var(--shadow);transition:border-color .2s;}
+.diskon-input:focus{border-color:var(--purple);}
+
+/* ─── TOTAL ─── */
+.total-section{background:linear-gradient(135deg,var(--blue-d),var(--blue));border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow-lg);}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.total-label{font-size:.78rem;opacity:.85;color:#fff;}
+.total-value{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;color:#fff;}
+.total-diskon{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.16);border-radius:9px;padding:6px 11px;margin-bottom:7px;}
+.total-diskon .total-label{font-size:.75rem;}
+.total-main{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.2);padding-top:8px;margin-top:5px;}
+.total-main .total-label{font-size:1rem;font-weight:800;opacity:1;}
+.total-main .total-value{font-size:1.3rem;}
+
+/* ─── PAYMENT ─── */
+.quick-amounts{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;}
+.quick-btn{padding:6px 12px;background:var(--bg2);border:1.5px solid var(--border2);border-radius:8px;color:var(--blue);font-size:.68rem;font-weight:700;cursor:pointer;font-family:'JetBrains Mono',monospace;box-shadow:var(--shadow);transition:all .15s;}
+.quick-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.bayar-input{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:11px;padding:11px 14px;font-size:.9rem;color:var(--text);font-family:'JetBrains Mono',monospace;outline:none;margin-bottom:8px;box-shadow:var(--shadow);transition:border-color .2s;}
+.bayar-input:focus{border-color:var(--blue);}
+.kembalian-box{background:var(--green-l);border:1.5px solid rgba(22,163,74,.3);border-radius:11px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.kembalian-label{font-size:.78rem;color:var(--green);font-weight:700;}
+.kembalian-value{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:800;color:var(--green);}
+.kurang-bayar{background:var(--red-l);border-color:rgba(220,38,38,.3);}
+.kurang-bayar .kembalian-label,.kurang-bayar .kembalian-value{color:var(--red);}
+
+/* ─── WA INPUT ─── */
+.wa-input-section{background:#f0fdf4;border:1.5px solid rgba(22,163,74,.25);border-radius:12px;padding:11px 13px;margin-bottom:10px;}
+.wa-input-label{font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:7px;}
+.wa-number-row{display:flex;gap:7px;}
+.wa-number-input{flex:1;background:#fff;border:1.5px solid rgba(22,163,74,.3);border-radius:9px;padding:9px 12px;font-size:.85rem;color:var(--text);font-family:'JetBrains Mono',monospace;outline:none;transition:border-color .2s;}
+.wa-number-input:focus{border-color:var(--green);}
+.btn-send-wa{padding:9px 16px;background:var(--green);border:none;border-radius:9px;color:#fff;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.btn-send-wa:hover{background:var(--green-d);}
+
+/* ─── BAYAR BUTTON ─── */
+.btn-bayar{width:100%;background:linear-gradient(135deg,var(--blue-d),var(--blue));color:#fff;border:none;border-radius:12px;padding:15px;font-size:.95rem;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 4px 18px rgba(29,78,216,.4);letter-spacing:.02em;}
+.btn-bayar:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(29,78,216,.5);}
+.btn-bayar:active{transform:scale(.98);}
+.btn-bayar:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* ─── PRODUK PAGE ─── */
+.produk-header{display:flex;gap:9px;margin-bottom:12px;}
+.btn-tambah{flex:1;background:linear-gradient(135deg,var(--blue-d),var(--blue));color:#fff;border:none;border-radius:11px;padding:11px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:var(--shadow-lg);transition:all .2s;}
+.btn-tambah:hover{transform:translateY(-1px);}
+.produk-list{display:flex;flex-direction:column;gap:8px;}
+.produk-item{background:var(--bg2);border:1.5px solid var(--border);border-radius:13px;padding:12px 14px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow);}
+.produk-item-emoji{font-size:1.5rem;width:36px;text-align:center;flex-shrink:0;}
+.produk-item-info{flex:1;min-width:0;}
+.produk-item-name{font-size:.85rem;font-weight:700;color:var(--text);}
+.produk-item-detail{font-size:.68rem;color:var(--text2);margin-top:1px;}
+.produk-item-code{font-size:.63rem;color:var(--text3);font-family:'JetBrains Mono',monospace;}
+.produk-item-price{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:800;color:var(--blue);text-align:right;}
+.produk-item-laba{font-size:.62rem;color:var(--green);text-align:right;font-weight:600;}
+.produk-actions{display:flex;gap:5px;margin-top:5px;justify-content:flex-end;}
+.btn-edit,.btn-del{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;font-size:.78rem;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.btn-edit{background:var(--blue-xl);color:var(--blue);}
+.btn-edit:hover{background:var(--blue);color:#fff;}
+.btn-del{background:var(--red-l);color:var(--red);}
+.btn-del:hover{background:var(--red);color:#fff;}
+
+/* ─── LAPORAN ─── */
+.laporan-filter{display:flex;gap:5px;margin-bottom:13px;background:var(--bg2);border-radius:11px;padding:4px;box-shadow:var(--shadow);}
+.filter-btn{flex:1;padding:8px 4px;border-radius:8px;border:none;background:transparent;color:var(--text2);font-size:.67rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+.filter-btn.active{background:linear-gradient(135deg,var(--blue-d),var(--blue));color:#fff;box-shadow:0 2px 8px rgba(29,78,216,.3);}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px;}
+.stat-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow);}
+.stat-icon{font-size:1.4rem;margin-bottom:6px;}
+.stat-label{font-size:.62rem;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:3px;}
+.stat-value{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:800;}
+.stat-sub{font-size:.62rem;color:var(--text3);margin-top:2px;}
+.c-green{color:var(--green);}.c-blue{color:var(--blue);}.c-yellow{color:var(--yellow);}.c-purple{color:var(--purple);}.c-red{color:var(--red);}
+
+/* ─── LABA ─── */
+.laba-section{background:linear-gradient(135deg,#064e3b,#065f46);border-radius:14px;padding:15px;margin-bottom:13px;box-shadow:0 6px 22px rgba(6,78,59,.3);}
+.laba-title{font-size:.83rem;font-weight:800;color:#fff;margin-bottom:12px;}
+.laba-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.laba-row:last-child{border:none;border-top:1px solid rgba(255,255,255,.2);padding-top:9px;margin-top:3px;}
+.laba-label{font-size:.75rem;color:rgba(255,255,255,.7);}
+.laba-val{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:#fff;}
+.laba-row:last-child .laba-label{font-size:.87rem;font-weight:800;color:#fff;}
+.laba-row:last-child .laba-val{font-size:1.05rem;color:#6ee7b7;}
+
+/* ─── CHART ─── */
+.chart-wrap{background:var(--bg2);border:1.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:13px;box-shadow:var(--shadow);}
+.chart-title{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:11px;}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:80px;}
+.chart-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.chart-bar{width:100%;background:linear-gradient(180deg,var(--blue-l),var(--blue));border-radius:5px 5px 0 0;min-height:3px;transition:height .4s ease;}
+.chart-bar.today{background:linear-gradient(180deg,#6ee7b7,var(--green));}
+.chart-label{font-size:.54rem;color:var(--text3);}
+
+/* ─── RIWAYAT ─── */
+.riwayat-title{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:10px;}
+.riwayat-item{background:var(--bg2);border:1.5px solid var(--border);border-radius:13px;padding:12px 13px;margin-bottom:8px;box-shadow:var(--shadow);}
+.riwayat-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;}
+.riwayat-no{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text3);font-weight:600;}
+.riwayat-total{font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:800;color:var(--green);}
+.riwayat-diskon{font-size:.65rem;color:var(--purple);font-weight:600;}
+.riwayat-items{font-size:.7rem;color:var(--text2);line-height:1.6;}
+.riwayat-time{font-size:.62rem;color:var(--text3);margin-top:3px;}
+.riwayat-actions{display:flex;gap:6px;margin-top:8px;}
+.btn-rw-wa{flex:1;padding:7px 10px;background:var(--green-l);border:1.5px solid rgba(22,163,74,.2);border-radius:8px;color:var(--green);font-size:.68rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-rw-wa:hover{background:var(--green);color:#fff;}
+.btn-rw-print{flex:1;padding:7px 10px;background:var(--blue-xl);border:1.5px solid rgba(29,78,216,.2);border-radius:8px;color:var(--blue);font-size:.68rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-rw-print:hover{background:var(--blue);color:#fff;}
+.btn-export-csv{width:100%;background:linear-gradient(135deg,#065f46,#047857);color:#fff;border:none;border-radius:11px;padding:12px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px;box-shadow:0 4px 14px rgba(5,150,105,.3);transition:all .2s;}
+.btn-export-csv:hover{opacity:.9;}
+.btn-hapus-riwayat{width:100%;margin-top:10px;background:var(--red-l);border:1.5px solid rgba(220,38,38,.2);color:var(--red);border-radius:11px;padding:11px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-hapus-riwayat:hover{background:var(--red);color:#fff;}
+
+/* ─── SETTING ─── */
+.setting-section{background:var(--bg2);border:1.5px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow);}
+.setting-title{font-size:.85rem;font-weight:800;color:var(--text);margin-bottom:14px;}
+.form-group{margin-bottom:11px;}
+.form-label{font-size:.73rem;font-weight:700;color:var(--text2);margin-bottom:5px;display:block;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.btn-save-setting{width:100%;background:linear-gradient(135deg,var(--blue-d),var(--blue));color:#fff;border:none;border-radius:11px;padding:13px;font-size:.87rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:var(--shadow-lg);transition:all .2s;}
+.btn-save-setting:hover{opacity:.9;}
+.info-box{background:var(--blue-xl);border:1.5px solid rgba(29,78,216,.18);border-radius:10px;padding:12px 14px;font-size:.73rem;color:var(--blue);line-height:1.9;}
+.danger-btn{width:100%;background:var(--red-l);border:1.5px solid rgba(220,38,38,.2);color:var(--red);border-radius:11px;padding:11px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;transition:all .2s;}
+.danger-btn:hover{background:var(--red);color:#fff;}
+.export-btn-s{width:100%;background:var(--green-l);border:1.5px solid rgba(22,163,74,.2);color:var(--green);border-radius:11px;padding:11px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:7px;transition:all .2s;}
+.export-btn-s:hover{background:var(--green);color:#fff;}
+.reset-lic-btn{width:100%;background:#fff7ed;border:1.5px solid rgba(245,158,11,.3);color:#d97706;border-radius:11px;padding:11px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:7px;transition:all .2s;}
+.reset-lic-btn:hover{background:#d97706;color:#fff;}
+.pin-info{background:var(--yellow-l);border:1.5px solid rgba(217,119,6,.2);border-radius:10px;padding:10px 14px;font-size:.72rem;color:var(--yellow);margin-bottom:11px;line-height:1.8;}
+
+/* ─── MODAL ─── */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(5px);z-index:300;display:none;align-items:center;justify-content:center;padding:18px;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--bg2);border:1.5px solid var(--border);border-radius:20px;padding:22px;width:100%;max-width:400px;animation:modalIn .25s ease;max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.25);}
+@keyframes modalIn{from{transform:scale(.88) translateY(22px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.modal-title{font-size:.97rem;font-weight:800;color:var(--text);margin-bottom:15px;}
+.emoji-grid{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.emoji-pick{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg4);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.emoji-pick.selected{border-color:var(--blue);background:var(--blue-xl);}
+.modal-actions{display:flex;gap:9px;margin-top:15px;}
+.btn-cancel{flex:1;padding:11px;border-radius:10px;background:var(--bg4);border:1.5px solid var(--border);color:var(--text2);cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:700;transition:all .15s;}
+.btn-cancel:hover{border-color:var(--red);color:var(--red);}
+.btn-save{flex:2;padding:11px;border-radius:10px;background:linear-gradient(135deg,var(--blue-d),var(--blue));border:none;color:#fff;cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:700;}
+
+/* ─── PIN MODAL ─── */
+.pin-modal{max-width:320px;}
+.pin-display{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:900;text-align:center;letter-spacing:.35em;color:var(--blue);padding:13px;background:var(--blue-xl);border-radius:12px;margin-bottom:14px;min-height:58px;}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.pin-key{padding:15px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text);font-size:1.15rem;font-weight:700;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .15s;text-align:center;}
+.pin-key:hover{background:var(--blue-xl);border-color:var(--blue);color:var(--blue);}
+.pin-key.del{color:var(--red);}
+.pin-key.ok{background:linear-gradient(135deg,var(--blue-d),var(--blue));color:#fff;border-color:var(--blue);}
+.pin-key.ok:hover{opacity:.9;}
+
+/* ─── STRUK ─── */
+.struk{background:#fff;color:#000;border-radius:13px;padding:18px;font-family:'JetBrains Mono',monospace;margin-bottom:14px;border:1.5px solid #e2e8f0;}
+.struk-title{text-align:center;font-size:.9rem;font-weight:900;margin-bottom:1px;color:#1d4ed8;}
+.struk-sub{text-align:center;font-size:.62rem;color:#555;margin-bottom:3px;}
+.struk-line{border-top:1px dashed #ccc;margin:7px 0;}
+.struk-row{display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:3px;}
+.struk-row.bold{font-weight:700;font-size:.78rem;}
+.struk-row.total-s{font-weight:900;font-size:.9rem;color:#1d4ed8;}
+.struk-row.diskon-s{color:#7c3aed;}
+.struk-thanks{text-align:center;font-size:.63rem;color:#555;margin-top:8px;}
+.struk-signature{text-align:center;font-size:.58rem;color:#9ca3af;margin-top:10px;padding-top:7px;border-top:1px dashed #e5e7eb;line-height:1.7;}
+.struk-qr{text-align:center;margin:10px 0 3px;}
+.struk-qr-label{font-size:.57rem;color:#9ca3af;text-align:center;margin-top:3px;}
+.btn-print{width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--green-d));border:none;color:#fff;cursor:pointer;font-family:inherit;font-size:.88rem;font-weight:700;margin-bottom:7px;box-shadow:0 4px 14px rgba(22,163,74,.3);transition:all .2s;}
+.btn-print:hover{opacity:.9;}
+.btn-wa-struk{width:100%;padding:11px;border-radius:10px;background:#25d366;border:none;color:#fff;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700;margin-bottom:7px;transition:all .2s;}
+.btn-wa-struk:hover{background:#128c7e;}
+.btn-close-struk{width:100%;padding:10px;border-radius:10px;background:var(--bg4);border:1.5px solid var(--border);color:var(--text2);cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:700;}
+
+/* ─── FOOTER SIGNATURE ─── */
+.footer-sig{text-align:center;padding:16px 14px;font-size:.6rem;color:var(--text3);border-top:1px solid var(--border);margin-top:12px;line-height:2;}
+.footer-sig strong{color:var(--blue);}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:10px 20px;font-size:.78rem;font-weight:700;z-index:9990;transition:transform .3s ease;white-space:nowrap;box-shadow:var(--shadow-lg);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.success{border-color:rgba(22,163,74,.4);color:var(--green);background:var(--green-l);}
+.toast.error{border-color:rgba(220,38,38,.4);color:var(--red);background:var(--red-l);}
+.toast.info{border-color:rgba(29,78,216,.3);color:var(--blue);background:var(--blue-xl);}
+
+.section-label{font-size:.67rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.14em;margin-bottom:7px;}
+
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+@media print{
+  body>*:not(.modal-overlay){display:none!important;}
+  .modal-overlay{position:static!important;background:none!important;}
+  .modal{box-shadow:none!important;border:none!important;max-height:none!important;overflow:visible!important;}
+  .btn-print,.btn-wa-struk,.btn-close-struk,.modal-title{display:none!important;}
+  .struk{border:none!important;padding:0!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ SPLASH ══════════════ -->
+<div id="splash">
+  <div class="spl-mono">HP</div>
+  <div class="spl-title">HARYO POEDJIONO</div>
+  <div class="spl-sub">KASIR SUPER PRO</div>
+  <div class="spl-city">KOTA PEKALONGAN</div>
+  <div class="spl-bar"><div class="spl-bar-fill"></div></div>
+  <div class="spl-credit">HARYO POEDJIONO · 089676410704 · KOTA PEKALONGAN</div>
+</div>
+
+<!-- ══════════════ LICENSE ══════════════ -->
+<div id="licenseScreen">
+  <div class="lic-box">
+    <div class="lic-logo">🔐</div>
+    <div class="lic-title">HARYO POEDJIONO KASIR PRO</div>
+    <div class="lic-sub">Masukkan kode aktivasi untuk menggunakan aplikasi ini</div>
+    <input class="lic-input" id="licNama" placeholder="Nama Toko" autocomplete="off">
+    <input class="lic-input" id="licHP" placeholder="Nomor HP Toko" type="tel" autocomplete="off">
+    <input class="lic-input lic-kode" id="licKode" placeholder="KODE AKTIVASI" autocomplete="off">
+    <div class="lic-err" id="licErr">❌ Kode aktivasi salah! Hubungi HARYO POEDJIONO</div>
+    <button class="lic-btn" onclick="aktivasiApp()">🔓 AKTIVASI SEKARANG</button>
+    <div class="lic-contact">
+      Hubungi pembuat untuk mendapatkan kode:<br>
+      <strong>HARYO POEDJIONO</strong> · TLP/WA: <strong>089676410704</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ IOS HINT ══════════════ -->
+<div id="iosHint">
+  <button class="btn-ios-x" onclick="closeIosHint()">✕</button>
+  <div class="ios-text">📱 Install di iPhone/iPad: Tap <strong>Share 📤</strong> → pilih <strong>"Add to Home Screen"</strong></div>
+</div>
+
+<!-- ══════════════ INSTALL BANNER ══════════════ -->
+<div id="installBanner">
+  <div class="install-text">📱 Install HP KASIR PRO<span>Akses cepat seperti aplikasi native!</span></div>
+  <button class="btn-install-now" onclick="installApp()">Install</button>
+  <button class="btn-install-close" onclick="closeBanner()">✕</button>
+</div>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">HP</div>
+    <div class="logo-text">
+      <div class="logo-name" id="headerNama">HP KASIR PRO</div>
+      <div class="logo-sub">KOTA PEKALONGAN</div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('kasir',this)">🖥️ Kasir</button>
+    <button class="nav-tab" onclick="showPage('produk',this)">📦 Produk</button>
+    <button class="nav-tab" onclick="showPage('laporan',this)">📊 Laporan</button>
+    <button class="nav-tab" onclick="showPinThenPage('setting',this)">⚙️ Setting</button>
+  </div>
+  <div id="clock"></div>
+</header>
+
+<!-- ══════════════ PAGE: KASIR ══════════════ -->
+<div class="page active" id="page-kasir">
+  <div class="barcode-row">
+    <input type="text" class="barcode-input" id="barcodeInput" placeholder="🔢 Ketik kode produk → Enter" onkeydown="if(event.key==='Enter')barcodeSearch()">
+    <button class="btn-barcode" onclick="barcodeSearch()">🔍</button>
+  </div>
+  <input type="text" class="search-box" placeholder="🔍 Cari nama produk..." oninput="renderProducts(this.value)" id="searchInput">
+  <div class="section-label">Pilih Produk</div>
+  <div class="products-grid" id="productsGrid"></div>
+
+  <div class="cart-section">
+    <div class="cart-header">
+      <span class="cart-title">🧾 Keranjang Belanja</span>
+      <button class="cart-clear" onclick="clearCart()">Hapus Semua</button>
+    </div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty">Belum ada produk dipilih</div></div>
+  </div>
+
+  <div class="section-label">Diskon (Opsional)</div>
+  <div class="diskon-row">
+    <div class="diskon-toggle">
+      <button class="diskon-type-btn active" id="btnDPct" onclick="setDT('pct')">%</button>
+      <button class="diskon-type-btn" id="btnDRp" onclick="setDT('rp')">Rp</button>
+    </div>
+    <input type="number" class="diskon-input" id="diskonInput" placeholder="0 → kosong jika tanpa diskon" min="0" oninput="hitungSemua()">
+  </div>
+
+  <div class="total-section">
+    <div class="total-row"><span class="total-label">Subtotal</span><span class="total-value" id="subtotalVal">Rp 0</span></div>
+    <div class="total-diskon" id="diskonRow" style="display:none;">
+      <span class="total-label">Diskon <span id="diskonLabel"></span></span>
+      <span class="total-value" id="diskonVal">- Rp 0</span>
+    </div>
+    <div class="total-main">
+      <span class="total-label">TOTAL BAYAR</span>
+      <span class="total-value" id="totalVal">Rp 0</span>
+    </div>
+  </div>
+
+  <div class="section-label">Jumlah Pembayaran</div>
+  <div class="quick-amounts" id="quickAmounts"></div>
+  <input type="number" class="bayar-input" id="bayarInput" placeholder="Masukkan jumlah uang yang dibayar (Rp)" oninput="hitungKembalian()" min="0">
+  <div class="kembalian-box" id="kembalianBox" style="display:none;">
+    <span class="kembalian-label" id="kembalianLabel">Kembalian</span>
+    <span class="kembalian-value" id="kembalianVal">Rp 0</span>
+  </div>
+
+  <div class="wa-input-section">
+    <div class="wa-input-label">📲 Kirim Nota ke WhatsApp Pelanggan (Opsional)</div>
+    <div class="wa-number-row">
+      <input type="tel" class="wa-number-input" id="waNomor" placeholder="08xxxxxxxxxx (nomor pelanggan)">
+      <button class="btn-send-wa" onclick="sendWAKasir()">Kirim WA</button>
+    </div>
+  </div>
+
+  <button class="btn-bayar" id="btnBayar" onclick="prosesBayar()" disabled>💳 PROSES PEMBAYARAN</button>
+</div>
+
+<!-- ══════════════ PAGE: PRODUK ══════════════ -->
+<div class="page" id="page-produk">
+  <div class="produk-header">
+    <button class="btn-tambah" onclick="openModalProduk()">+ Tambah Produk Baru</button>
+  </div>
+  <input type="text" class="search-box" placeholder="🔍 Cari nama produk atau kode..." oninput="renderProdukList(this.value)">
+  <div class="produk-list" id="produkList"></div>
+  <div class="footer-sig">
+    <strong>HARYO POEDJIONO KASIR SUPER PRO</strong><br>
+    Dibuat oleh HARYO POEDJIONO · TLP/WA: 089676410704 · KOTA PEKALONGAN
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: LAPORAN ══════════════ -->
+<div class="page" id="page-laporan">
+  <div class="laporan-filter">
+    <button class="filter-btn active" onclick="setFilter('hari',this)">Hari Ini</button>
+    <button class="filter-btn" onclick="setFilter('minggu',this)">Minggu</button>
+    <button class="filter-btn" onclick="setFilter('bulan',this)">Bulan</button>
+    <button class="filter-btn" onclick="setFilter('semua',this)">Semua</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Omzet</div><div class="stat-value c-blue" id="statOmzet">Rp 0</div><div class="stat-sub" id="statOmzetSub"></div></div>
+    <div class="stat-card"><div class="stat-icon">🧾</div><div class="stat-label">Transaksi</div><div class="stat-value c-green" id="statTrx">0x</div><div class="stat-sub" id="statAvg">Rata: Rp 0</div></div>
+    <div class="stat-card"><div class="stat-icon">🎁</div><div class="stat-label">Total Diskon</div><div class="stat-value c-purple" id="statDiskon">Rp 0</div></div>
+    <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-label">Stok Menipis</div><div class="stat-value c-yellow" id="statStok">0</div><div class="stat-sub" id="statStokNama"></div></div>
+  </div>
+
+  <div class="laba-section">
+    <div class="laba-title">📊 Laporan Laba Bersih</div>
+    <div class="laba-row"><span class="laba-label">Total Modal (Harga Beli × Qty)</span><span class="laba-val" id="labaModal">Rp 0</span></div>
+    <div class="laba-row"><span class="laba-label">Total Penjualan (Omzet)</span><span class="laba-val" id="labaOmzet">Rp 0</span></div>
+    <div class="laba-row"><span class="laba-label">Total Diskon Diberikan</span><span class="laba-val" id="labaDiskon">Rp 0</span></div>
+    <div class="laba-row"><span class="laba-label">🏆 LABA BERSIH</span><span class="laba-val" id="labaBersih">Rp 0</span></div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">📈 Grafik Omzet 7 Hari Terakhir</div>
+    <div class="chart-bars" id="chartBars"></div>
+  </div>
+
+  <button class="btn-export-csv" onclick="exportCSV()">📤 Export Laporan ke CSV (Excel / Google Spreadsheet)</button>
+
+  <div class="riwayat-title" id="riwayatTitle">📋 Riwayat Transaksi</div>
+  <div id="riwayatList"></div>
+  <button class="btn-hapus-riwayat" onclick="hapusRiwayat()">🗑️ Hapus Semua Riwayat</button>
+
+  <div class="footer-sig">
+    <strong>HARYO POEDJIONO KASIR SUPER PRO</strong><br>
+    Dibuat oleh HARYO POEDJIONO · TLP/WA: 089676410704 · KOTA PEKALONGAN
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: SETTING ══════════════ -->
+<div class="page" id="page-setting">
+  <div class="setting-section">
+    <div class="setting-title">🏪 Identitas Toko</div>
+    <div class="form-group"><label class="form-label">Nama Toko *</label><input type="text" class="form-input" id="setNamaToko" placeholder="Nama Toko Anda"></div>
+    <div class="form-group"><label class="form-label">Alamat Toko</label><input type="text" class="form-input" id="setAlamat" placeholder="Alamat lengkap toko"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">No. HP / WA</label><input type="text" class="form-input" id="setHP" placeholder="08xxxxxxxxxx"></div>
+      <div class="form-group"><label class="form-label">Kota</label><input type="text" class="form-input" id="setKota" placeholder="Pekalongan"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Pesan di Struk</label><input type="text" class="form-input" id="setPesan" placeholder="Terima kasih sudah berbelanja!"></div>
+    <button class="btn-save-setting" onclick="saveSetting()">💾 Simpan Pengaturan</button>
+  </div>
+
+  <div class="setting-section">
+    <div class="setting-title">🔐 Ganti PIN Admin</div>
+    <div class="pin-info">💡 PIN wajib dimasukkan saat membuka halaman Setting ini.<br>PIN default: <strong>089704</strong> — Simpan PIN Anda dengan aman!</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">PIN Baru (min 4 digit)</label><input type="password" class="form-input" id="pinBaru" placeholder="●●●●●●" maxlength="6" style="font-family:'JetBrains Mono',monospace;letter-spacing:.3em;font-size:1.1rem;text-align:center;"></div>
+      <div class="form-group"><label class="form-label">Konfirmasi PIN</label><input type="password" class="form-input" id="pinKonfirm" placeholder="●●●●●●" maxlength="6" style="font-family:'JetBrains Mono',monospace;letter-spacing:.3em;font-size:1.1rem;text-align:center;"></div>
+    </div>
+    <button class="btn-save-setting" onclick="gantiPin()">🔒 Simpan PIN Baru</button>
+  </div>
+
+  <div class="setting-section">
+    <div class="setting-title">📊 Info & Data</div>
+    <div class="info-box">
+      Produk terdaftar: <strong id="infoProduk">0</strong> item &nbsp;|&nbsp; Riwayat: <strong id="infoTrx">0</strong> transaksi<br>
+      Lisensi aktif: <strong id="infoLisensi">-</strong><br>
+      <strong>HARYO POEDJIONO KASIR SUPER PRO v3.0</strong><br>
+      LocalStorage: ks_p · ks_r · ks_s · ks_n · ks_pin · ks_license
+    </div>
+    <button class="export-btn-s" onclick="exportData()">📤 Export Backup Data (JSON)</button>
+    <button class="danger-btn" onclick="resetData()">🗑️ Reset Semua Data (Hati-hati!)</button>
+    <button class="reset-lic-btn" onclick="resetLicense()">🔑 Reset Lisensi (Aktivasi Ulang)</button>
+  </div>
+
+  <div class="footer-sig">
+    <strong>HARYO POEDJIONO KASIR SUPER PRO</strong><br>
+    Dibuat oleh HARYO POEDJIONO<br>
+    TLP/WHATSAPP: 089676410704<br>
+    KOTA PEKALONGAN
+  </div>
+</div>
+
+<!-- ══════════════ MODAL: PRODUK ══════════════ -->
+<div class="modal-overlay" id="modalProduk">
+  <div class="modal">
+    <div class="modal-title" id="modalProdukTitle">Tambah Produk Baru</div>
+    <div class="emoji-grid" id="emojiGrid"></div>
+    <div class="form-group"><label class="form-label">Nama Produk *</label><input type="text" class="form-input" id="inputNama" placeholder="Nama produk"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Kode Produk</label><input type="text" class="form-input" id="inputKode" placeholder="ABC001" style="font-family:'JetBrains Mono',monospace;font-size:.82rem;"></div>
+      <div class="form-group"><label class="form-label">Satuan</label><input type="text" class="form-input" id="inputSatuan" placeholder="pcs / kg / ltr"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Harga Beli (Rp)</label><input type="number" class="form-input" id="inputHargaBeli" placeholder="3000" min="0"></div>
+      <div class="form-group"><label class="form-label">Harga Jual (Rp) *</label><input type="number" class="form-input" id="inputHarga" placeholder="3500" min="0"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Stok Awal</label><input type="number" class="form-input" id="inputStok" placeholder="100" min="0"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('modalProduk')">Batal</button>
+      <button class="btn-save" onclick="saveProduk()">💾 Simpan Produk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL: PIN ══════════════ -->
+<div class="modal-overlay" id="modalPin">
+  <div class="modal pin-modal">
+    <div class="modal-title">🔐 PIN Admin Diperlukan</div>
+    <div class="pin-display" id="pinDisplay">_ _ _ _ _ _</div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinInput('1')">1</button>
+      <button class="pin-key" onclick="pinInput('2')">2</button>
+      <button class="pin-key" onclick="pinInput('3')">3</button>
+      <button class="pin-key" onclick="pinInput('4')">4</button>
+      <button class="pin-key" onclick="pinInput('5')">5</button>
+      <button class="pin-key" onclick="pinInput('6')">6</button>
+      <button class="pin-key" onclick="pinInput('7')">7</button>
+      <button class="pin-key" onclick="pinInput('8')">8</button>
+      <button class="pin-key" onclick="pinInput('9')">9</button>
+      <button class="pin-key del" onclick="pinDel()">⌫</button>
+      <button class="pin-key" onclick="pinInput('0')">0</button>
+      <button class="pin-key ok" onclick="pinOK()">✓</button>
+    </div>
+    <button class="btn-cancel" style="width:100%;margin-top:11px;" onclick="closeModal('modalPin')">Batal</button>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL: STRUK ══════════════ -->
+<div class="modal-overlay" id="modalStruk">
+  <div class="modal">
+    <div class="modal-title">✅ Pembayaran Berhasil!</div>
+    <div class="struk" id="strukContent"></div>
+    <button class="btn-print" onclick="window.print()">🖨️ Cetak Struk</button>
+    <button class="btn-wa-struk" onclick="sendWAStruk()">📲 Kirim via WhatsApp</button>
+    <button class="btn-close-struk" onclick="closeModal('modalStruk')">Transaksi Baru</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// HARYO POEDJIONO KASIR SUPER PRO v3.0 — FINAL MERGED
+// DIBUAT OLEH : HARYO POEDJIONO
+// TLP/WA      : 089676410704
+// KOTA        : PEKALONGAN
+// Gabungan: kasir-toko-kelontong.html + perubahan_2ver_2
+// ══════════════════════════════════════════════════════
+
+const LICENSE_SECRET = "HPKASIRPRO2026";
+const APP_ADDR = "Gg. 20 No.22, Kuripan Lor, Kec. Pekalongan Sel., Kota Pekalongan, Jawa Tengah 51136";
+const EMOJIS   = ['🍜','🍚','🥤','🧃','🥛','🧴','🪥','🧹','🥚','🧈','🍬','🍫','🫙','🧂','🍳','🧻','🧼','🫧','🥫','🍪','🌾','🫒','🥩','🐟','🍌','🍎','🥦','🧅','🥔','🫘','🧆','🌽','🥕','🍊','🍋','🥜','🫚','🧋','🥂','🫶'];
+
+// ── LICENSE SYSTEM ──────────────────────────────────
+function generateKode(nama, hp){ return btoa(nama + hp + LICENSE_SECRET).substring(0, 12); }
+
+function aktivasiApp(){
+  const nama = document.getElementById('licNama').value.trim();
+  const hp   = document.getElementById('licHP').value.trim();
+  const kode = document.getElementById('licKode').value.trim();
+  const err  = document.getElementById('licErr');
+  if(!nama || !hp || !kode){ alert('Semua field wajib diisi!'); return; }
+  if(kode === generateKode(nama, hp)){
+    localStorage.setItem('ks_license','active');
+    localStorage.setItem('ks_license_owner', nama);
+    localStorage.setItem('ks_license_hp', hp);
+    err.style.display = 'none';
+    location.reload();
+  } else {
+    err.style.display = 'block';
+    document.getElementById('licKode').style.borderColor = 'var(--red)';
+    setTimeout(()=>{ document.getElementById('licKode').style.borderColor=''; }, 2000);
+  }
+}
+
+function resetLicense(){
+  if(!confirm('Reset lisensi? Aplikasi harus diaktivasi ulang setelah ini.')) return;
+  localStorage.removeItem('ks_license');
+  localStorage.removeItem('ks_license_owner');
+  localStorage.removeItem('ks_license_hp');
+  location.reload();
+}
+
+// ── DATA ────────────────────────────────────────────
+// LocalStorage keys: ks_s, ks_p, ks_r, ks_n, ks_pin, ks_license
+let S = JSON.parse(localStorage.getItem('ks_s') || '{"namaToko":"HP KASIR PRO","alamat":"Gg. 20 No.22, Kuripan Lor, Kec. Pekalongan Sel., Kota Pekalongan, Jawa Tengah 51136","hp":"089676410704","kota":"Pekalongan","pesan":"Terima kasih sudah berbelanja!"}');
+let PIN = localStorage.getItem('ks_pin') || '089704';
+let P   = JSON.parse(localStorage.getItem('ks_p') || 'null');
+if(!P){
+  P = [
+    {id:1,nama:'Indomie Goreng',kode:'IMI001',harga:3500,hargaBeli:2800,stok:50,emoji:'🍜',satuan:'pcs'},
+    {id:2,nama:'Aqua 600ml',kode:'AQU001',harga:4000,hargaBeli:3000,stok:30,emoji:'🥤',satuan:'btl'},
+    {id:3,nama:'Teh Botol Sosro',kode:'TBS001',harga:5000,hargaBeli:3500,stok:24,emoji:'🧃',satuan:'btl'},
+    {id:4,nama:'Sabun Lifebuoy',kode:'SAB001',harga:8500,hargaBeli:7000,stok:15,emoji:'🧴',satuan:'btg'},
+    {id:5,nama:'Beras 1kg',kode:'BRS001',harga:14000,hargaBeli:12000,stok:40,emoji:'🌾',satuan:'kg'},
+    {id:6,nama:'Minyak Goreng 1L',kode:'MNY001',harga:18000,hargaBeli:15000,stok:20,emoji:'🫙',satuan:'ltr'},
+    {id:7,nama:'Telur Ayam (10)',kode:'TLR001',harga:25000,hargaBeli:22000,stok:12,emoji:'🥚',satuan:'set'},
+    {id:8,nama:'Gula Pasir 1kg',kode:'GLA001',harga:15000,hargaBeli:13000,stok:8,emoji:'🧂',satuan:'kg'},
+  ];
+  svP();
+}
+let R      = JSON.parse(localStorage.getItem('ks_r') || '[]');
+let noTrx  = parseInt(localStorage.getItem('ks_n') || '0');
+let cart   = {}, editId = null, selE = '🍜', dType = 'pct', lapFilter = 'hari';
+let lastTrx = null;
+
+// ── UTILS ────────────────────────────────────────────
+const fRp = n => 'Rp ' + parseInt(n||0).toLocaleString('id-ID');
+function svP(){ localStorage.setItem('ks_p', JSON.stringify(P)); }
+function svR(){ localStorage.setItem('ks_r', JSON.stringify(R)); }
+function svS(){ localStorage.setItem('ks_s', JSON.stringify(S)); }
+function showToast(m, t='success'){
+  const el = document.getElementById('toast');
+  el.textContent = m; el.className = 'toast ' + t; el.classList.add('show');
+  setTimeout(()=> el.classList.remove('show'), 2600);
+}
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+// ── CLOCK ──────────────────────────────────────────
+function updateClock(){
+  const n = new Date();
+  document.getElementById('clock').innerHTML =
+    n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) +
+    '<br><span style="font-size:.56rem">' +
+    n.toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit'}) + '</span>';
+}
+setInterval(updateClock, 1000); updateClock();
+
+// ── PAGE NAV ───────────────────────────────────────
+function showPage(p, btn){
+  document.querySelectorAll('.page').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(e => e.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(p === 'laporan') renderLaporan();
+  if(p === 'produk')  renderProdukList('');
+  if(p === 'setting') loadSetting();
+}
+
+// ── PIN ADMIN ──────────────────────────────────────
+let pinBuffer = '', pendingPage = null, pendingBtn = null;
+function showPinThenPage(page, btn){
+  pendingPage = page; pendingBtn = btn;
+  pinBuffer = ''; updatePinDisplay();
+  document.getElementById('modalPin').classList.add('show');
+}
+function pinInput(d){
+  if(pinBuffer.length >= 6) return;
+  pinBuffer += d; updatePinDisplay();
+  if(pinBuffer.length === 6) setTimeout(pinOK, 150);
+}
+function pinDel(){ pinBuffer = pinBuffer.slice(0,-1); updatePinDisplay(); }
+function updatePinDisplay(){
+  const filled = pinBuffer.split('').map(()=>'●').join(' ');
+  const empty  = Array(6 - pinBuffer.length).fill('_').join(' ');
+  document.getElementById('pinDisplay').textContent = (filled + (filled&&empty?' ':'')+empty).trim();
+}
+function pinOK(){
+  if(pinBuffer === PIN){
+    closeModal('modalPin'); pinBuffer = ''; updatePinDisplay();
+    showPage(pendingPage, pendingBtn);
+  } else {
+    const disp = document.getElementById('pinDisplay');
+    disp.textContent = '❌ PIN SALAH'; disp.style.color = 'var(--red)';
+    setTimeout(()=>{ pinBuffer=''; updatePinDisplay(); disp.style.color='var(--blue)'; }, 1400);
+  }
+}
+function gantiPin(){
+  const baru    = document.getElementById('pinBaru').value.trim();
+  const konfirm = document.getElementById('pinKonfirm').value.trim();
+  if(!baru || baru.length < 4){ showToast('PIN minimal 4 digit!','error'); return; }
+  if(baru !== konfirm){ showToast('Konfirmasi PIN tidak cocok!','error'); return; }
+  PIN = baru; localStorage.setItem('ks_pin', PIN);
+  document.getElementById('pinBaru').value = '';
+  document.getElementById('pinKonfirm').value = '';
+  showToast('✅ PIN berhasil diganti!');
+}
+
+// ── SETTING ────────────────────────────────────────
+function loadSetting(){
+  document.getElementById('setNamaToko').value = S.namaToko || '';
+  document.getElementById('setAlamat').value   = S.alamat   || '';
+  document.getElementById('setHP').value       = S.hp       || '';
+  document.getElementById('setKota').value     = S.kota     || '';
+  document.getElementById('setPesan').value    = S.pesan    || '';
+  document.getElementById('infoProduk').textContent = P.length;
+  document.getElementById('infoTrx').textContent    = R.length;
+  document.getElementById('infoLisensi').textContent= localStorage.getItem('ks_license_owner') || '-';
+}
+function saveSetting(){
+  S.namaToko = document.getElementById('setNamaToko').value.trim() || 'HP KASIR PRO';
+  S.alamat   = document.getElementById('setAlamat').value.trim();
+  S.hp       = document.getElementById('setHP').value.trim();
+  S.kota     = document.getElementById('setKota').value.trim();
+  S.pesan    = document.getElementById('setPesan').value.trim() || 'Terima kasih sudah berbelanja!';
+  svS();
+  document.getElementById('headerNama').textContent = S.namaToko;
+  showToast('✅ Pengaturan tersimpan!');
+}
+function resetData(){
+  if(!confirm('HAPUS SEMUA DATA?\n(Produk & riwayat transaksi terhapus)')) return;
+  if(!confirm('Yakin benar-benar ingin reset semua data?')) return;
+  ['ks_p','ks_r','ks_n','ks_s','ks_pin'].forEach(k => localStorage.removeItem(k));
+  location.reload();
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify({S,P,R,at:new Date().toISOString(),by:'HARYO POEDJIONO KASIR PRO'},null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'HP-KASIR-backup-' + new Date().toLocaleDateString('id-ID').replace(/\//g,'-') + '.json';
+  a.click(); showToast('📤 Backup berhasil diekspor!','info');
+}
+
+// ── PRODUK GRID ────────────────────────────────────
+function renderProducts(f = ''){
+  const g = document.getElementById('productsGrid');
+  const fd = P.filter(p =>
+    p.nama.toLowerCase().includes(f.toLowerCase()) ||
+    (p.kode||'').toLowerCase().includes(f.toLowerCase())
+  );
+  if(!fd.length){ g.innerHTML = '<div style="grid-column:span 2;text-align:center;padding:18px;color:var(--text3);font-size:.78rem">Produk tidak ditemukan</div>'; return; }
+  g.innerHTML = fd.map(p => {
+    const h = p.stok <= 0, l = p.stok > 0 && p.stok <= 5;
+    return `<div class="product-card ${h?'stok-habis':''}" onclick="addToCart(${p.id})">
+      ${h ? '<span class="stok-badge">Habis</span>' : l ? `<span class="stok-badge stok-low">Sisa ${p.stok}</span>` : ''}
+      <div class="product-emoji">${p.emoji}</div>
+      <div class="product-name">${p.nama}</div>
+      ${p.kode ? `<div class="product-code">${p.kode}</div>` : ''}
+      <div class="product-price">${fRp(p.harga)}</div>
+      <div class="product-stock">Stok: ${p.stok} ${p.satuan||''}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── BARCODE ────────────────────────────────────────
+function barcodeSearch(){
+  const k = document.getElementById('barcodeInput').value.trim();
+  if(!k) return;
+  const p = P.find(x =>
+    (x.kode||'').toLowerCase() === k.toLowerCase() ||
+    x.nama.toLowerCase() === k.toLowerCase()
+  );
+  if(p){
+    if(p.stok <= 0){ showToast(`❌ Stok ${p.nama} habis!`,'error'); return; }
+    addToCart(p.id);
+    document.getElementById('barcodeInput').value = '';
+    document.getElementById('barcodeInput').focus();
+  } else showToast('❌ Kode/nama tidak ditemukan!','error');
+}
+
+// ── CART ───────────────────────────────────────────
+function addToCart(id){
+  const p = P.find(x => x.id === id);
+  if(!p || p.stok <= 0) return;
+  if(!cart[id]) cart[id] = 0;
+  if(cart[id] >= p.stok){ showToast('⚠️ Stok tidak cukup!','error'); return; }
+  cart[id]++; renderCart(); showToast(`+1 ${p.nama}`);
+}
+function changeQty(id, d){
+  if(!cart[id]) return;
+  cart[id] += d;
+  if(cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+function clearCart(){
+  cart = {}; renderCart();
+  ['bayarInput','diskonInput'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('kembalianBox').style.display = 'none';
+  document.getElementById('diskonRow').style.display = 'none';
+  document.getElementById('quickAmounts').innerHTML = '';
+}
+function renderCart(){
+  const c = document.getElementById('cartItems'), ks = Object.keys(cart);
+  if(!ks.length){
+    c.innerHTML = '<div class="cart-empty">Belum ada produk dipilih</div>';
+    updateTotal(0,0,0); document.getElementById('btnBayar').disabled = true; return;
+  }
+  let sub = 0;
+  c.innerHTML = ks.map(id => {
+    const p = P.find(x => x.id == id); if(!p) return '';
+    const s = p.harga * cart[id]; sub += s;
+    return `<div class="cart-item">
+      <span style="font-size:1.1rem">${p.emoji}</span>
+      <span class="cart-item-name">${p.nama}</span>
+      <div class="cart-qty-control">
+        <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+        <span class="qty-num">${cart[id]}</span>
+        <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+      </div>
+      <span class="cart-item-total">${fRp(s)}</span>
+    </div>`;
+  }).join('');
+  hitungSemua(sub);
+  document.getElementById('btnBayar').disabled = false;
+  renderQuickAmounts();
+}
+
+function getSub(){ return Object.keys(cart).reduce((s,id) => { const p=P.find(x=>x.id==id); return s+(p?p.harga*cart[id]:0); }, 0); }
+function getDiskon(sub){
+  if(sub===undefined) sub = getSub();
+  const v = parseFloat(document.getElementById('diskonInput').value)||0;
+  return dType === 'pct' ? Math.round(sub*(Math.min(v,100)/100)) : Math.min(v,sub);
+}
+function hitungSemua(sub){
+  if(sub===undefined) sub = getSub();
+  const d = getDiskon(sub);
+  updateTotal(sub, d, sub-d);
+  hitungKembalian(sub-d);
+}
+function updateTotal(sub, d, total){
+  document.getElementById('subtotalVal').textContent = fRp(sub);
+  document.getElementById('totalVal').textContent    = fRp(total);
+  const dr = document.getElementById('diskonRow');
+  if(d > 0){
+    dr.style.display = 'flex';
+    const v = parseFloat(document.getElementById('diskonInput').value)||0;
+    document.getElementById('diskonLabel').textContent = dType==='pct' ? v+'%' : 'nominal';
+    document.getElementById('diskonVal').textContent   = '- ' + fRp(d);
+  } else dr.style.display = 'none';
+}
+function setDT(t){
+  dType = t;
+  document.getElementById('btnDPct').classList.toggle('active', t==='pct');
+  document.getElementById('btnDRp').classList.toggle('active', t==='rp');
+  hitungSemua();
+}
+function renderQuickAmounts(){
+  const sub = getSub(), d = getDiskon(sub), total = sub - d;
+  if(!total){ document.getElementById('quickAmounts').innerHTML = ''; return; }
+  const amts = [...new Set([total, Math.ceil(total/1000)*1000, Math.ceil(total/5000)*5000, Math.ceil(total/10000)*10000, 50000, 100000, 200000].filter(a=>a>=total))].slice(0,5);
+  document.getElementById('quickAmounts').innerHTML = amts.map(a=>`<button class="quick-btn" onclick="setQuick(${a})">${fRp(a)}</button>`).join('');
+}
+function setQuick(a){ document.getElementById('bayarInput').value=a; hitungKembalian(); }
+function hitungKembalian(total){
+  if(total===undefined){ const sub=getSub(); total=sub-getDiskon(sub); }
+  const bayar = parseInt(document.getElementById('bayarInput').value)||0;
+  const box   = document.getElementById('kembalianBox');
+  if(!total||!bayar){ box.style.display='none'; return; }
+  box.style.display = 'flex';
+  const kmb = bayar - total;
+  if(kmb >= 0){
+    box.className = 'kembalian-box';
+    document.getElementById('kembalianLabel').textContent = 'Kembalian';
+    document.getElementById('kembalianVal').textContent   = fRp(kmb);
+    document.getElementById('btnBayar').disabled = false;
+  } else {
+    box.className = 'kembalian-box kurang-bayar';
+    document.getElementById('kembalianLabel').textContent = 'Kurang';
+    document.getElementById('kembalianVal').textContent   = fRp(Math.abs(kmb));
+    document.getElementById('btnBayar').disabled = true;
+  }
+}
+
+// ── PROSES BAYAR ─────────────────────────────────
+function prosesBayar(){
+  const sub = getSub(), d = getDiskon(sub), total = sub - d;
+  const bayar = parseInt(document.getElementById('bayarInput').value)||0;
+  if(!total){ showToast('Keranjang kosong!','error'); return; }
+  if(bayar < total){ showToast('Uang bayar kurang!','error'); return; }
+  noTrx++; localStorage.setItem('ks_n', noTrx);
+  const dv = parseFloat(document.getElementById('diskonInput').value)||0;
+  const items = Object.keys(cart).map(id => {
+    const p = P.find(x=>x.id==id);
+    return{nama:p.nama,kode:p.kode||'',qty:cart[id],harga:p.harga,hargaBeli:p.hargaBeli||0,subtotal:p.harga*cart[id],modalTotal:(p.hargaBeli||0)*cart[id],emoji:p.emoji,satuan:p.satuan||''};
+  });
+  Object.keys(cart).forEach(id=>{ const p=P.find(x=>x.id==id); if(p) p.stok-=cart[id]; });
+  svP();
+  const now = new Date();
+  const trx = {no:noTrx,waktu:now.toLocaleString('id-ID'),items,subtotal:sub,diskon:d,dType,dv,total,bayar,kembalian:bayar-total,tanggal:now.toLocaleDateString('id-ID'),tgl:now.toISOString().split('T')[0]};
+  R.unshift(trx); svR();
+  // Auto backup transaksi terakhir
+  localStorage.setItem('ks_last_trx', JSON.stringify(trx));
+  lastTrx = trx;
+  tampilStruk(trx);
+  // Reset kasir
+  cart = {}; document.getElementById('diskonInput').value = '';
+  renderCart(); renderProducts();
+  document.getElementById('bayarInput').value  = '';
+  document.getElementById('kembalianBox').style.display = 'none';
+  document.getElementById('diskonRow').style.display    = 'none';
+  document.getElementById('searchInput').value = '';
+}
+
+// ── WA DARI KASIR ─────────────────────────────────
+function sendWAKasir(){
+  const sub   = getSub(), d = getDiskon(sub), total = sub - d;
+  const bayar = parseInt(document.getElementById('bayarInput').value)||0;
+  if(!total){ showToast('Keranjang kosong!','error'); return; }
+  if(bayar < total){ showToast('Lunasi pembayaran dulu!','error'); return; }
+  const no = document.getElementById('waNomor').value.trim().replace(/^0/,'62').replace(/\D/g,'');
+  if(!no){ showToast('Masukkan nomor WA pelanggan!','error'); return; }
+  const items = Object.keys(cart).map(id=>{const p=P.find(x=>x.id==id);return`${p.emoji} ${p.nama} x${cart[id]} = ${fRp(p.harga*cart[id])}`;}).join('\n');
+  kirimWAMsg(no, items, sub, d, total, bayar, bayar-total, null);
+}
+
+// ── WA DARI STRUK ─────────────────────────────────
+function sendWAStruk(){
+  if(!lastTrx) return;
+  const no = prompt('Nomor WhatsApp pelanggan:','');
+  if(!no) return;
+  const hp    = no.trim().replace(/^0/,'62').replace(/\D/g,'');
+  const items = lastTrx.items.map(i=>`${i.emoji} ${i.nama} x${i.qty} = ${fRp(i.subtotal)}`).join('\n');
+  kirimWAMsg(hp, items, lastTrx.subtotal, lastTrx.diskon||0, lastTrx.total, lastTrx.bayar, lastTrx.kembalian, lastTrx.no);
+}
+
+// ── WA DARI RIWAYAT ───────────────────────────────
+function kirimWaRiwayat(no){
+  const t = R.find(x=>x.no===no); if(!t) return;
+  const nomor = prompt('Nomor WhatsApp pelanggan:','');
+  if(!nomor) return;
+  const hp    = nomor.trim().replace(/^0/,'62').replace(/\D/g,'');
+  const items = t.items.map(i=>`${i.emoji} ${i.nama} x${i.qty} = ${fRp(i.subtotal)}`).join('\n');
+  kirimWAMsg(hp, items, t.subtotal, t.diskon||0, t.total, t.bayar, t.kembalian, t.no);
+}
+
+function kirimWAMsg(hp, items, sub, dis, total, bayar, kmb, noTr){
+  const noStr = noTr ? `No: *#${String(noTr).padStart(4,'0')}*\n` : '';
+  const pesan = `🧾 *NOTA BELANJA*\n` +
+    `*${S.namaToko || 'HP KASIR PRO'}*\n` +
+    `📍 ${S.alamat || APP_ADDR}\n` +
+    `📞 ${S.hp || '089676410704'}\n` +
+    noStr +
+    `\n${items}\n\n` +
+    `Subtotal : ${fRp(sub)}\n` +
+    (dis>0?`Diskon   : - ${fRp(dis)}\n`:'') +
+    `*TOTAL   : ${fRp(total)}*\n` +
+    `Bayar    : ${fRp(bayar)}\n` +
+    `Kembali  : ${fRp(kmb)}\n\n` +
+    `_${S.pesan || 'Terima kasih sudah berbelanja!'}_\n\n` +
+    `---\n_HARYO POEDJIONO KASIR PRO · 089676410704_`;
+  window.open(`https://wa.me/${hp}?text=${encodeURIComponent(pesan)}`, '_blank');
+}
+
+// ── STRUK ──────────────────────────────────────────
+function tampilStruk(t){
+  const dBaris = (t.diskon||0)>0 ? `<div class="struk-row diskon-s"><span>Diskon ${t.dType==='pct'?t.dv+'%':'nominal'}</span><span>- ${fRp(t.diskon)}</span></div>` : '';
+  document.getElementById('strukContent').innerHTML = `
+    <div class="struk-title">🛒 ${S.namaToko||'HP KASIR PRO'}</div>
+    <div class="struk-sub">${S.alamat||APP_ADDR}</div>
+    ${S.hp ? `<div class="struk-sub">📞 ${S.hp}</div>` : ''}
+    <div class="struk-sub">No. #${String(t.no).padStart(4,'0')} | ${t.waktu}</div>
+    <div class="struk-line"></div>
+    ${t.items.map(i=>`<div class="struk-row"><span>${i.emoji} ${i.nama}</span></div><div class="struk-row"><span>${i.qty} ${i.satuan} × ${fRp(i.harga)}</span><span>${fRp(i.subtotal)}</span></div>`).join('')}
+    <div class="struk-line"></div>
+    <div class="struk-row bold"><span>Subtotal</span><span>${fRp(t.subtotal)}</span></div>
+    ${dBaris}
+    <div class="struk-row total-s"><span>TOTAL</span><span>${fRp(t.total)}</span></div>
+    <div class="struk-row"><span>Bayar</span><span>${fRp(t.bayar)}</span></div>
+    <div class="struk-row bold"><span>Kembalian</span><span>${fRp(t.kembalian)}</span></div>
+    <div class="struk-line"></div>
+    <div class="struk-qr" id="qrStruk"></div>
+    <div class="struk-qr-label">Scan untuk lokasi toko</div>
+    <div class="struk-thanks">${S.pesan||'Terima kasih sudah berbelanja!'}</div>
+    <div class="struk-signature">
+      ─────────────────────────<br>
+      Dibuat oleh HARYO POEDJIONO<br>
+      TLP/WA: 089676410704<br>
+      KOTA PEKALONGAN
+    </div>`;
+  document.getElementById('modalStruk').classList.add('show');
+  // Generate QR Code
+  setTimeout(()=>{
+    try{
+      const el = document.getElementById('qrStruk');
+      if(el && typeof QRCode !== 'undefined')
+        new QRCode(el,{text:`https://maps.google.com/?q=${encodeURIComponent(APP_ADDR)}`,width:80,height:80,colorDark:'#1d4ed8',colorLight:'#ffffff'});
+    }catch(e){}
+  }, 250);
+}
+
+// ── PRODUK LIST ────────────────────────────────────
+function renderProdukList(f=''){
+  const list = document.getElementById('produkList');
+  const fd   = P.filter(p =>
+    p.nama.toLowerCase().includes(f.toLowerCase()) ||
+    (p.kode||'').toLowerCase().includes(f.toLowerCase())
+  );
+  if(!fd.length){ list.innerHTML='<div style="text-align:center;padding:18px;color:var(--text3);font-size:.78rem">Belum ada produk</div>'; return; }
+  list.innerHTML = fd.map(p => {
+    const laba = p.harga - (p.hargaBeli||0);
+    const pct  = p.hargaBeli ? Math.round((laba/p.hargaBeli)*100) : 0;
+    return `<div class="produk-item">
+      <span class="produk-item-emoji">${p.emoji}</span>
+      <div class="produk-item-info">
+        <div class="produk-item-name">${p.nama}</div>
+        <div class="produk-item-detail">Stok: ${p.stok} ${p.satuan||''} | Beli: ${fRp(p.hargaBeli||0)}</div>
+        ${p.kode ? `<div class="produk-item-code">Kode: ${p.kode}</div>` : ''}
+      </div>
+      <div>
+        <div class="produk-item-price">${fRp(p.harga)}</div>
+        ${laba>0 ? `<div class="produk-item-laba">+${fRp(laba)} (${pct}%)</div>` : ''}
+        <div class="produk-actions">
+          <button class="btn-edit" onclick="openModalProduk(${p.id})">✏️</button>
+          <button class="btn-del" onclick="hapusProduk(${p.id})">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openModalProduk(id=null){
+  editId = id; selE = '🍜';
+  document.getElementById('emojiGrid').innerHTML =
+    EMOJIS.map(e=>`<div class="emoji-pick ${e===selE?'selected':''}" onclick="selEmoji('${e}')">${e}</div>`).join('');
+  if(id){
+    const p = P.find(x=>x.id===id);
+    document.getElementById('modalProdukTitle').textContent = 'Edit Produk';
+    document.getElementById('inputNama').value      = p.nama;
+    document.getElementById('inputKode').value      = p.kode||'';
+    document.getElementById('inputHarga').value     = p.harga;
+    document.getElementById('inputHargaBeli').value = p.hargaBeli||'';
+    document.getElementById('inputStok').value      = p.stok;
+    document.getElementById('inputSatuan').value    = p.satuan||'';
+    selE = p.emoji;
+    document.querySelectorAll('.emoji-pick').forEach(el => el.classList.toggle('selected', el.textContent===p.emoji));
+  } else {
+    document.getElementById('modalProdukTitle').textContent = 'Tambah Produk Baru';
+    ['inputNama','inputKode','inputHarga','inputHargaBeli','inputStok','inputSatuan'].forEach(id=>document.getElementById(id).value='');
+  }
+  document.getElementById('modalProduk').classList.add('show');
+}
+function selEmoji(e){ selE=e; document.querySelectorAll('.emoji-pick').forEach(el=>el.classList.toggle('selected',el.textContent===e)); }
+function saveProduk(){
+  const nama      = document.getElementById('inputNama').value.trim();
+  const harga     = parseInt(document.getElementById('inputHarga').value);
+  const stok      = parseInt(document.getElementById('inputStok').value)||0;
+  const kode      = document.getElementById('inputKode').value.trim();
+  const hargaBeli = parseInt(document.getElementById('inputHargaBeli').value)||0;
+  const satuan    = document.getElementById('inputSatuan').value.trim();
+  if(!nama){ showToast('Nama produk wajib diisi!','error'); return; }
+  if(!harga||harga<=0){ showToast('Harga jual harus > 0!','error'); return; }
+  if(kode && P.find(x=>x.kode===kode && x.id!==editId)){ showToast('Kode sudah dipakai produk lain!','error'); return; }
+  if(editId){
+    Object.assign(P.find(x=>x.id===editId), {nama,harga,stok,kode,hargaBeli,satuan,emoji:selE});
+    showToast('✅ Produk berhasil diperbarui!');
+  } else {
+    P.push({id:Math.max(...P.map(p=>p.id),0)+1,nama,harga,stok,kode,hargaBeli,satuan,emoji:selE});
+    showToast('✅ Produk berhasil ditambahkan!');
+  }
+  svP(); closeModal('modalProduk'); renderProdukList(''); renderProducts();
+}
+function hapusProduk(id){
+  if(!confirm('Hapus produk ini?')) return;
+  P = P.filter(p=>p.id!==id); svP(); renderProdukList(''); renderProducts();
+  showToast('🗑️ Produk dihapus!');
+}
+
+// ── LAPORAN ────────────────────────────────────────
+function setFilter(f, btn){
+  lapFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(e=>e.classList.remove('active'));
+  btn.classList.add('active'); renderLaporan();
+}
+function getFiltTrx(){
+  const now=new Date(), today=now.toLocaleDateString('id-ID');
+  const sw=new Date(now); sw.setDate(now.getDate()-now.getDay());
+  const sm=new Date(now.getFullYear(),now.getMonth(),1);
+  if(lapFilter==='hari')   return R.filter(t=>t.tanggal===today);
+  if(lapFilter==='minggu') return R.filter(t=>new Date(t.tgl)>=sw);
+  if(lapFilter==='bulan')  return R.filter(t=>new Date(t.tgl)>=sm);
+  return R;
+}
+function renderLaporan(){
+  const trxs   = getFiltTrx();
+  const omzet  = trxs.reduce((s,t)=>s+t.total,0);
+  const totalD = trxs.reduce((s,t)=>s+(t.diskon||0),0);
+  const modal  = trxs.reduce((s,t)=>s+t.items.reduce((si,i)=>si+(i.modalTotal||0),0),0);
+  const laba   = omzet - modal - totalD;
+  const avg    = trxs.length ? Math.round(omzet/trxs.length) : 0;
+  const stkR   = P.filter(p=>p.stok<=5);
+
+  document.getElementById('statOmzet').textContent    = fRp(omzet);
+  document.getElementById('statOmzetSub').textContent = lapFilter==='hari'?new Date().toLocaleDateString('id-ID'):'';
+  document.getElementById('statTrx').textContent      = trxs.length+'x';
+  document.getElementById('statAvg').textContent      = 'Rata: '+fRp(avg);
+  document.getElementById('statDiskon').textContent   = fRp(totalD);
+  document.getElementById('statStok').textContent     = stkR.length;
+  document.getElementById('statStokNama').textContent = stkR.slice(0,2).map(p=>p.nama).join(', ');
+  document.getElementById('labaModal').textContent    = fRp(modal);
+  document.getElementById('labaOmzet').textContent    = fRp(omzet);
+  document.getElementById('labaDiskon').textContent   = fRp(totalD);
+  document.getElementById('labaBersih').textContent   = fRp(laba);
+
+  renderChart();
+
+  const labels = {hari:'Hari Ini',minggu:'Minggu Ini',bulan:'Bulan Ini',semua:'Semua'};
+  document.getElementById('riwayatTitle').textContent = '📋 Riwayat — ' + labels[lapFilter];
+  const list = document.getElementById('riwayatList');
+  if(!trxs.length){ list.innerHTML='<div style="text-align:center;padding:20px;color:var(--text3);font-size:.78rem">Belum ada transaksi pada periode ini</div>'; return; }
+  list.innerHTML = trxs.map(t=>`
+    <div class="riwayat-item">
+      <div class="riwayat-top">
+        <span class="riwayat-no">#${String(t.no).padStart(4,'0')}</span>
+        <div style="text-align:right">
+          <div class="riwayat-total">${fRp(t.total)}</div>
+          ${(t.diskon||0)>0 ? `<div class="riwayat-diskon">Diskon: ${fRp(t.diskon)}</div>` : ''}
+        </div>
+      </div>
+      <div class="riwayat-items">${t.items.map(i=>`${i.emoji} ${i.nama} x${i.qty}`).join(' · ')}</div>
+      <div class="riwayat-time">🕐 ${t.waktu}</div>
+      <div class="riwayat-actions">
+        <button class="btn-rw-wa" onclick="kirimWaRiwayat(${t.no})">📲 Kirim WA</button>
+        <button class="btn-rw-print" onclick="cetakRiwayat(${t.no})">🖨️ Cetak</button>
+      </div>
+    </div>`).join('');
+}
+function cetakRiwayat(no){
+  const t = R.find(x=>x.no===no);
+  if(t){ lastTrx=t; tampilStruk(t); }
+}
+function renderChart(){
+  const bars  = document.getElementById('chartBars');
+  const today = new Date(), days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(today); d.setDate(today.getDate()-i);
+    const tglKey = d.toISOString().split('T')[0];
+    const tgl    = d.toLocaleDateString('id-ID');
+    const omzet  = R.filter(t=>t.tgl===tglKey||t.tanggal===tgl).reduce((s,t)=>s+t.total,0);
+    days.push({label:i===0?'Hari ini':['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()],omzet,isToday:i===0});
+  }
+  const max = Math.max(...days.map(d=>d.omzet),1);
+  bars.innerHTML = days.map(d=>`
+    <div class="chart-bar-col">
+      <div class="chart-bar ${d.isToday?'today':''}" style="height:${Math.max((d.omzet/max)*70,d.omzet?4:2)}px" title="${fRp(d.omzet)}"></div>
+      <div class="chart-label">${d.label}</div>
+    </div>`).join('');
+}
+function hapusRiwayat(){
+  if(!confirm('Hapus semua riwayat transaksi?')) return;
+  R = []; svR(); renderLaporan(); showToast('🗑️ Semua riwayat dihapus!');
+}
+
+// ── EXPORT CSV ─────────────────────────────────────
+function exportCSV(){
+  const trxs = getFiltTrx();
+  if(!trxs.length){ showToast('Tidak ada data untuk diekspor!','error'); return; }
+  let csv = 'No,Tanggal,Waktu,Item,Subtotal,Diskon,Total,Bayar,Kembalian\n';
+  trxs.forEach(t=>{
+    const items = t.items.map(i=>`${i.nama} x${i.qty}`).join(' | ');
+    csv += `"#${String(t.no).padStart(4,'0')}","${t.tanggal}","${t.waktu}","${items}","${t.subtotal}","${t.diskon||0}","${t.total}","${t.bayar}","${t.kembalian}"\n`;
+  });
+  const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a    = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = `HP-KASIR-${lapFilter}-${new Date().toLocaleDateString('id-ID').replace(/\//g,'-')}.csv`;
+  a.click(); showToast('📤 Laporan CSV berhasil diekspor!','info');
+}
+
+// ── PWA ────────────────────────────────────────────
+const swCode = `const C='hpkp-v3';
+self.addEventListener('install',e=>{self.skipWaiting();});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));
+  self.clients.claim();
+});
+self.addEventListener('fetch',e=>{
+  e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));
+});`;
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register(
+    URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}))
+  ).catch(()=>{});
+}
+let dpPrompt = null;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+const isSA  = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault(); dpPrompt = e;
+  if(!isSA) setTimeout(()=>document.getElementById('installBanner').classList.add('show'), 5000);
+});
+function installApp(){
+  if(!dpPrompt) return;
+  dpPrompt.prompt();
+  dpPrompt.userChoice.then(r=>{
+    if(r.outcome==='accepted') showToast('✅ App berhasil diinstall!');
+    dpPrompt=null; closeBanner();
+  });
+}
+function closeBanner(){ document.getElementById('installBanner').classList.remove('show'); }
+function closeIosHint(){ document.getElementById('iosHint').classList.remove('show'); }
+if(isIOS && !isSA) setTimeout(()=>document.getElementById('iosHint').classList.add('show'), 5000);
+window.addEventListener('appinstalled',()=>{ showToast('✅ App terinstall!'); closeBanner(); dpPrompt=null; });
+
+// ══════════════════════════════════════
+// BOOT SEQUENCE
+// ══════════════════════════════════════
+window.addEventListener('load', function(){
+  const lic = localStorage.getItem('ks_license');
+  if(!lic || lic !== 'active'){
+    // Splash 3 detik → tampilkan license screen
+    setTimeout(()=>{
+      const sp = document.getElementById('splash');
+      sp.classList.add('hide');
+      setTimeout(()=>{ sp.style.display='none'; document.getElementById('licenseScreen').classList.add('show'); }, 700);
+    }, 3000);
+    return;
+  }
+  // Sudah berlisensi → splash 3 detik → masuk app
+  setTimeout(()=>{
+    const sp = document.getElementById('splash');
+    sp.classList.add('hide');
+    setTimeout(()=>{ sp.style.display='none'; initApp(); }, 700);
+  }, 3000);
+});
+
+function initApp(){
+  document.getElementById('headerNama').textContent = S.namaToko || 'HP KASIR PRO';
+  renderProducts();
+}
+</script>
+</body>
+</html>
